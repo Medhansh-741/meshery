@@ -186,7 +186,7 @@ const (
 	ErrInvalidEnvironmentCode             = "meshery-server-1505"
 	ErrUnregisteredEnforcedProviderCode   = "meshery-server-1521"
 	ErrAmbiguousEnforcedProviderCode      = "meshery-server-1522"
-	ErrMigrateConnectionTypeCode          = "meshery-server-1523"
+	ErrMigrateConnectionTypeCode          = "meshery-server-1525"
 )
 
 var (
