@@ -46,7 +46,9 @@ func mockRequestFlagServer(t *testing.T, baseURL, profilePage string) *requestFl
 	httpmock.RegisterResponder(http.MethodGet, baseURL+"/api/user/performance/profiles/"+requestFlagsProfileID+"/run",
 		func(req *http.Request) (*http.Response, error) {
 			calls.run = req.URL.Query()
-			return httpmock.NewStringResponse(http.StatusOK, `{}`), nil
+			// The server streams the run as SSE events and ends a completed run
+			// with a success event, which perf apply requires.
+			return httpmock.NewStringResponse(http.StatusOK, `data: {"status":"success","result":{"testId":"1"}}`+"\n\n"), nil
 		})
 
 	return calls
